@@ -18,7 +18,7 @@
 <audio id="bgm" autoplay loop preload="auto" src="ussr-anthem.mp3"></audio>
 <script>
 const flag=document.getElementById('flag');const templates={star:document.getElementById('star').innerHTML,hammer:document.getElementById('hammer').innerHTML,sickle:document.getElementById('sickle').innerHTML};let selected=null,undoStack=[],redoStack=[],drag=null;
-const initial={star:{x:13.5417,y:6.25,w:6.25,h:12.5,r:0},hammer:{x:10.4167,y:18.75,w:12.5,h:25,r:0},sickle:{x:10.4167,y:18.75,w:12.5,h:25,r:0}};
+const initial={star:{x:13.5417,y:6.25,w:6.25,h:12.5,r:0},hammer:{x:10.4167,y:18.75,w:12.5,h:25,r:315},sickle:{x:10.4167,y:18.75,w:12.5,h:25,r:0}};
 function parts(){return Array.from(flag.querySelectorAll('.part'))}
 function state(){return parts().map(p=>({type:p.dataset.type,x:parseFloat(p.style.left),y:parseFloat(p.style.top),w:parseFloat(p.style.width),h:parseFloat(p.style.height),r:+(p.dataset.r||0)}))}
 function save(){undoStack.push(state());if(undoStack.length>50)undoStack.shift();redoStack=[];buttons()}
