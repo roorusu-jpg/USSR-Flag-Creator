@@ -16,13 +16,13 @@
 <div class="audio"><h2>国歌オーディオ</h2><p class="help">利用許諾のある音源、または自分で用意した音源を読み込んでください。再現度に応じて音量が変化します。</p><label class="filelabel" for="audioFile">音源ファイルを選択</label><input id="audioFile" type="file" accept="audio/*"><p class="help" id="audioStatus">音源はまだ読み込まれていません。</p><audio id="anthem" controls loop></audio><div class="stat"><span>再現度連動音量</span><b id="volumeLabel">0%</b></div><input id="volume" type="range" min="0" max="100" value="100"><p class="help">実際の音量＝再現度×上限音量。再生ボタンを押して再生してください。</p></div>
 </aside></main>
 <script>
-const flag=document.getElementById('flag');let selected=null,undoStack=[],redoStack=[],drag=null;
+const flag=document.getElementById('flag');const templates={star:document.getElementById('star').innerHTML,hammer:document.getElementById('hammer').innerHTML,sickle:document.getElementById('sickle').innerHTML};let selected=null,undoStack=[],redoStack=[],drag=null;
 const initial={star:{x:27,y:15,w:12,h:20,r:0},hammer:{x:34,y:39,w:18,h:25,r:-35},sickle:{x:43,y:42,w:19,h:28,r:0}};
 function parts(){return Array.from(flag.querySelectorAll('.part'))}
 function state(){return parts().map(p=>({type:p.dataset.type,x:parseFloat(p.style.left),y:parseFloat(p.style.top),w:parseFloat(p.style.width),h:parseFloat(p.style.height),r:+(p.dataset.r||0)}))}
 function save(){undoStack.push(state());if(undoStack.length>50)undoStack.shift();redoStack=[];buttons()}
 function buttons(){document.querySelectorAll('button').forEach(()=>{});document.querySelector('button[onclick="undo()"]').disabled=!undoStack.length;document.querySelector('button[onclick="redo()"]').disabled=!redoStack.length}
-function makePart(o){let p=document.createElement('div');p.className='part';p.dataset.type=o.type;p.dataset.r=o.r||0;p.style.cssText='left:'+o.x+'%;top:'+o.y+'%;width:'+o.w+'%;height:'+o.h+'%;transform:rotate('+(o.r||0)+'deg)';let source=document.getElementById(o.type);p.innerHTML=source.innerHTML;p.addEventListener('pointerdown',startDrag);p.addEventListener('click',()=>select(p));return p}
+function makePart(o){let p=document.createElement('div');p.className='part';p.dataset.type=o.type;p.dataset.r=o.r||0;p.style.cssText='left:'+o.x+'%;top:'+o.y+'%;width:'+o.w+'%;height:'+o.h+'%;transform:rotate('+(o.r||0)+'deg)';p.innerHTML=templates[o.type];p.addEventListener('pointerdown',startDrag);p.addEventListener('click',()=>select(p));return p}
 function restore(s){parts().forEach(p=>p.remove());s.forEach(o=>flag.append(makePart(o)));selected=null;showSelected();evaluate();buttons()}
 function select(p){if(selected)selected.classList.remove('selected');selected=p;p.classList.add('selected');showSelected()}
 function showSelected(){document.getElementById('selection').textContent=selected?'選択中：'+selected.dataset.type:'パーツをタップして選択、ドラッグで移動'}
