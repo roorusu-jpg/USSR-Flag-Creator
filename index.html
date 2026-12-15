@@ -82,5 +82,5 @@ window.addEventListener('load',startBgm);
 document.addEventListener('pointerdown',startBgm,{once:true});
 document.addEventListener('keydown',startBgm,{once:true});
 function exportFlag(){let nodes=parts().map(p=>{let t=p.dataset.type,x=parseFloat(p.style.left),y=parseFloat(p.style.top),w=parseFloat(p.style.width),h=parseFloat(p.style.height),r=+(p.dataset.r||0);let g=p.querySelector('svg').innerHTML;return '<svg x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" viewBox="'+p.querySelector('svg').getAttribute('viewBox')+'"><g transform="rotate('+r+' 60 55)">'+g+'</g></svg>'}).join('');let svg='<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="600" viewBox="0 0 100 50"><rect width="100" height="50" fill="#c8102e"/>'+nodes+'</svg>';let u=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'})),a=document.createElement('a');a.href=u;a.download='ussr-flag-creation.svg';a.click();URL.revokeObjectURL(u)}
-parts().forEach(p=>{p.addEventListener('pointerdown',startDrag);p.addEventListener('click',()=>select(p))});restore(startLayout);
+parts().forEach(p=>{p.addEventListener('pointerdown',startDrag);p.addEventListener('click',()=>select(p))});restore(randomLayout());
 </script></body></html>
