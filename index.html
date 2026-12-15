@@ -28,11 +28,11 @@ function restore(s){parts().forEach(p=>p.remove());s.forEach(o=>flag.append(make
 function select(p){if(selected)selected.classList.remove('selected');selected=p;p.classList.add('selected');showSelected()}
 function showSelected(){document.getElementById('selection').textContent=selected?'選択中：'+selected.dataset.type:'パーツをタップして選択、ドラッグで移動'}
 function startDrag(e){e.preventDefault();select(e.currentTarget);save();let r=flag.getBoundingClientRect();drag={p:selected,x:e.clientX,y:e.clientY,l:parseFloat(selected.style.left),t:parseFloat(selected.style.top),rect:r};selected.setPointerCapture(e.pointerId);selected.addEventListener('pointermove',moveDrag);selected.addEventListener('pointerup',endDrag,{once:true});selected.addEventListener('pointercancel',endDrag,{once:true})}
-function moveDrag(e){if(!drag)return;drag.p.style.left=Math.max(-5,Math.min(100,drag.l+(e.clientX-drag.x)/drag.rect.width*100))+'%';drag.p.style.top=Math.max(-5,Math.min(100,drag.t+(e.clientY-drag.y)/drag.rect.height*100))+'%';evaluate()}
+function keepInside(p){let fr=flag.getBoundingClientRect(),pr=p.getBoundingClientRect(),dx=0,dy=0;if(pr.left<fr.left)dx=fr.left-pr.left;else if(pr.right>fr.right)dx=fr.right-pr.right;if(pr.top<fr.top)dy=fr.top-pr.top;else if(pr.bottom>fr.bottom)dy=fr.bottom-pr.bottom;p.style.left=(parseFloat(p.style.left)+dx/fr.width*100)+'%';p.style.top=(parseFloat(p.style.top)+dy/fr.height*100)+'%'}function moveDrag(e){if(!drag)return;drag.p.style.left=(drag.l+(e.clientX-drag.x)/drag.rect.width*100)+'%';drag.p.style.top=(drag.t+(e.clientY-drag.y)/drag.rect.height*100)+'%';keepInside(drag.p);evaluate()}
 function endDrag(){if(drag){drag.p.removeEventListener('pointermove',moveDrag);drag=null}}
 function edit(fn){if(!selected)return;save();fn(selected);evaluate()}
-function rotatePart(){edit(p=>{let r=(+(p.dataset.r||0)+15)%360;p.dataset.r=r;p.style.transform='rotate('+r+'deg)'})}
-function scalePart(v){edit(p=>{p.style.width=parseFloat(p.style.width)*v+'%';p.style.height=parseFloat(p.style.height)*v+'%'})}
+function rotatePart(){edit(p=>{let r=(+(p.dataset.r||0)+15)%360;p.dataset.r=r;p.style.transform='rotate('+r+'deg)';keepInside(p)})}
+function scalePart(v){edit(p=>{p.style.width=Math.min(100,parseFloat(p.style.width)*v)+'%';p.style.height=Math.min(100,parseFloat(p.style.height)*v)+'%';keepInside(p)})}
 function deletePart(){if(!selected)return;save();selected.remove();selected=null;showSelected();evaluate()}
 function undo(){if(!undoStack.length)return;redoStack.push(state());restore(undoStack.pop())}
 function redo(){if(!redoStack.length)return;undoStack.push(state());restore(redoStack.pop())}
