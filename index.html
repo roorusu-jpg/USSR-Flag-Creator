@@ -7,10 +7,10 @@
 <div class="part" id="star" data-type="star" style="left:27%;top:15%;width:12%;height:20%"><svg viewBox="0 0 100 100"><polygon points="50,2 61,36 98,36 68,57 79,94 50,72 21,94 32,57 2,36 39,36" fill="#f6d44a"/></svg></div>
 <div class="part" id="hammer" data-type="hammer" style="left:34%;top:39%;width:18%;height:25%;transform:rotate(-35deg)"><svg viewBox="0 0 120 100"><g fill="#f6d44a"><path d="M18 12H96V29H18Z" transform="rotate(-35 57 20)"/><path d="M49 16H66V91H49Z" transform="rotate(-35 57 53)"/></g></svg></div>
 <div class="part" id="sickle" data-type="sickle" style="left:43%;top:42%;width:19%;height:28%"><svg viewBox="0 0 120 110"><path d="M24 10C93 2 117 65 72 94C47 110 18 92 14 66C30 88 55 84 67 69C86 45 62 18 24 10Z" fill="#f6d44a"/><path d="M21 77L85 23L94 32L30 86Z" fill="#f6d44a"/></svg></div>
-</div><div class="selection" id="selection">パーツをタップして選択、ドラッグで移動</div>
-<div class="controls"><button onclick="addPart('star')">★ 星を追加</button><button onclick="addPart('hammer')">🔨 ハンマーを追加</button><button onclick="addPart('sickle')">鎌を追加</button><button onclick="rotatePart()">⟳ 15°回転</button><button onclick="scalePart(1.1)">＋ 拡大</button><button onclick="scalePart(.9)">－ 縮小</button><button onclick="deletePart()">削除</button></div>
+</div><div class="selection" id="selection">配置済みの星・ハンマー・鎌を選択してドラッグで移動</div>
+<div class="controls"><button onclick="rotatePart()">⟳ 15°回転</button><button onclick="scalePart(1.1)">＋ 拡大</button><button onclick="scalePart(.9)">－ 縮小</button><button onclick="deletePart()">削除</button></div>
 <div class="controls"><button onclick="undo()">元に戻す</button><button onclick="redo()">やり直す</button><button onclick="resetFlag()">初期配置</button><button class="primary" onclick="exportFlag()">旗を画像保存</button></div>
-<p class="help">パーツをタップして選択し、ドラッグで移動できます。iPad・スマートフォンのタッチ操作にも対応。</p></section>
+<p class="help">星・ハンマー・鎌は各1個だけ配置済みです。追加はできません。位置や角度、サイズを調整できます。iPad・スマートフォンのタッチ操作にも対応。</p></section>
 <aside class="panel"><h2>再現度スコア</h2><div class="score"><span id="score">0</span><span style="font-size:18px;color:#ddd"> / 100</span></div><div class="meter"><div id="meter"></div></div><p class="help" id="comment">パーツを配置すると採点されます。</p>
 <div class="stat"><span>星</span><b id="starScore">—</b></div><div class="stat"><span>ハンマー</span><b id="hammerScore">—</b></div><div class="stat"><span>鎌</span><b id="sickleScore">—</b></div><div class="stat"><span>全体バランス</span><b id="balanceScore">—</b></div>
 <div class="audio"><h2>国歌オーディオ</h2><p class="help">利用許諾のある音源、または自分で用意した音源を読み込んでください。再現度に応じて音量が変化します。</p><label class="filelabel" for="audioFile">音源ファイルを選択</label><input id="audioFile" type="file" accept="audio/*"><p class="help" id="audioStatus">音源はまだ読み込まれていません。</p><audio id="anthem" controls loop></audio><div class="stat"><span>再現度連動音量</span><b id="volumeLabel">0%</b></div><input id="volume" type="range" min="0" max="100" value="100"><p class="help">実際の音量＝再現度×上限音量。再生ボタンを押して再生してください。</p></div>
@@ -29,7 +29,6 @@ function showSelected(){document.getElementById('selection').textContent=selecte
 function startDrag(e){e.preventDefault();select(e.currentTarget);save();let r=flag.getBoundingClientRect();drag={p:selected,x:e.clientX,y:e.clientY,l:parseFloat(selected.style.left),t:parseFloat(selected.style.top),rect:r};selected.setPointerCapture(e.pointerId);selected.addEventListener('pointermove',moveDrag);selected.addEventListener('pointerup',endDrag,{once:true});selected.addEventListener('pointercancel',endDrag,{once:true})}
 function moveDrag(e){if(!drag)return;drag.p.style.left=Math.max(-5,Math.min(100,drag.l+(e.clientX-drag.x)/drag.rect.width*100))+'%';drag.p.style.top=Math.max(-5,Math.min(100,drag.t+(e.clientY-drag.y)/drag.rect.height*100))+'%';evaluate()}
 function endDrag(){if(drag){drag.p.removeEventListener('pointermove',moveDrag);drag=null}}
-function addPart(type){save();let d=initial[type];let p=makePart({type,x:d.x+Math.random()*4,y:d.y+Math.random()*4,w:d.w,h:d.h,r:0});flag.append(p);select(p);evaluate()}
 function edit(fn){if(!selected)return;save();fn(selected);evaluate()}
 function rotatePart(){edit(p=>{let r=(+(p.dataset.r||0)+15)%360;p.dataset.r=r;p.style.transform='rotate('+r+'deg)'})}
 function scalePart(v){edit(p=>{p.style.width=parseFloat(p.style.width)*v+'%';p.style.height=parseFloat(p.style.height)*v+'%'})}
