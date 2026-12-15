@@ -10,7 +10,7 @@
 </div><div class="selection" id="selection">配置済みの星・ハンマー・鎌を選択してドラッグで移動</div>
 <div class="controls"><button onclick="rotatePart()">⟳ 15°回転</button><button onclick="scalePart(1.1)">＋ 拡大</button><button onclick="scalePart(.9)">－ 縮小</button><button onclick="deletePart()">削除</button></div>
 <div class="controls"><button onclick="undo()">元に戻す</button><button onclick="redo()">やり直す</button><button onclick="resetFlag()">初期配置</button><button class="primary" onclick="exportFlag()">旗を画像保存</button></div>
-<p class="help">星・ハンマー・鎌は各1個だけ配置済みです。追加はできません。位置や角度、サイズを調整できます。iPad・スマートフォンのタッチ操作にも対応。</p></section>
+<p class="help">星・ハンマー・鎌は各1個だけ配置されています。新しいパーツは追加できません。位置や角度、サイズを調整できます。iPad・スマートフォンのタッチ操作にも対応。</p></section>
 <aside class="panel"><h2>再現度スコア</h2><div class="score"><span id="score">0</span><span style="font-size:18px;color:#ddd"> / 100</span></div><div class="meter"><div id="meter"></div></div><p class="help" id="comment">パーツを配置すると採点されます。</p>
 <div class="stat"><span>星</span><b id="starScore">—</b></div><div class="stat"><span>ハンマー</span><b id="hammerScore">—</b></div><div class="stat"><span>鎌</span><b id="sickleScore">—</b></div><div class="stat"><span>全体バランス</span><b id="balanceScore">—</b></div>
 <div class="audio"><h2>国歌オーディオ</h2><p class="help">利用許諾のある音源、または自分で用意した音源を読み込んでください。再現度に応じて音量が変化します。</p><label class="filelabel" for="audioFile">音源ファイルを選択</label><input id="audioFile" type="file" accept="audio/*"><p class="help" id="audioStatus">音源はまだ読み込まれていません。</p><audio id="anthem" controls loop></audio><div class="stat"><span>再現度連動音量</span><b id="volumeLabel">0%</b></div><input id="volume" type="range" min="0" max="100" value="100"><p class="help">実際の音量＝再現度×上限音量。再生ボタンを押して再生してください。</p></div>
